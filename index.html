@@ -2550,7 +2550,22 @@
                     { title: "Best Performance", note: "Tony Boakye" }
                 ],
                 videoUrl: "https://pub-abebc252308541b28de91c29fec20491.r2.dev/Trailer_LeuvenAwards_ZonderTG.mov",
-                thumbnail: "thumbnails/Not All That Glitters Is Gold | Short Film_V4.jpg?v=1796935869"
+                // Alternates between V2 and V4 on every page load
+                thumbnail: (() => {
+                    const options = [
+                        "thumbnails/Not All That Glitters Is Gold | Short Film_V2.jpg?v=1796935869",
+                        "thumbnails/Not All That Glitters Is Gold | Short Film_V4.jpg?v=1796935869"
+                    ];
+                    let index = 0;
+                    try {
+                        const last = parseInt(localStorage.getItem('glittersThumbIndex'), 10);
+                        index = Number.isNaN(last) ? Math.floor(Math.random() * options.length) : (last + 1) % options.length;
+                        localStorage.setItem('glittersThumbIndex', String(index));
+                    } catch (e) {
+                        index = Math.floor(Math.random() * options.length);
+                    }
+                    return options[index];
+                })()
             },
             {
                 title: "Unravel",
